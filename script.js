@@ -122,7 +122,7 @@
                         s.className = "sticker " + f;
                         s.style.backgroundSize = "300% 300%";
                         var g = faceGrid(f, x, y, z);
-                        s.style.backgroundPosition = (g.gi * (100/3)) + "% " + (g.gj * (100/3)) + "%";
+                        s.style.backgroundPosition = (g.gi * 50) + "% " + (g.gj * 50) + "%";
                         c.el.appendChild(s);
                     });
                     c.el.__data = c;
