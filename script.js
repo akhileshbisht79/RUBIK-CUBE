@@ -147,23 +147,27 @@
         var idx = axisIdx(move.axis);
         var M = rotMat(move.axis, angle);
         var layer = move.layer;
-        cubies.forEach(function (c) {
+        var len = cubies.length;
+        for (var i = 0; i < len; i++) {
+            var c = cubies[i];
             if (Math.round(c.pos[idx]) === layer) {
                 c.el.style.transform = matrix3dString(matMul(M, c.rot), vecMul(M, c.pos));
                 if (!c.el.classList.contains("animating")) {
                     c.el.classList.add("animating");
                 }
             }
-        });
+        }
     }
 
     function render() {
-        cubies.forEach(function (c) {
+        var len = cubies.length;
+        for (var i = 0; i < len; i++) {
+            var c = cubies[i];
             c.el.style.transform = matrix3dString(c.rot, c.pos);
             if (c.el.classList.contains("animating")) {
                 c.el.classList.remove("animating");
             }
-        });
+        }
     }
 
     function commitMove(move) {

@@ -16,6 +16,28 @@
 
 html {
     background: #0F0F23;
+    touch-action: none;
+}
+
+body {
+    --vh: 1vh;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: inherit;
+    z-index: -1;
+    opacity: .95;
+    pointer-events: none;
+    transform: translateZ(0);
 }
 
 body {
@@ -46,8 +68,9 @@ body {
     z-index: -1;
     pointer-events: none;
     background:
-        radial-gradient(120% 90% at 50% 42%, rgba(255, 255, 255, .05), transparent 60%),
-        linear-gradient(180deg, rgba(15, 15, 35, .55), rgba(15, 15, 35, 0) 24%, rgba(15, 15, 35, 0) 70%, rgba(15, 15, 35, .65));
+        radial-gradient(120% 90% at 50% 42%, rgba(255, 255, 255, .03), transparent 60%),
+        linear-gradient(180deg, rgba(15, 15, 35, .5), rgba(15, 15, 35, 0) 24%, rgba(15, 15, 35, 0) 70%, rgba(15, 15, 35, .55));
+    will-change: opacity;
 }
 
 body {
@@ -67,6 +90,8 @@ body {
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;
+    transform-style: preserve-3d;
+    will-change: transform;
 }
 
 /* ===========================
@@ -174,10 +199,11 @@ main {
 .scene::before {
     content: "";
     position: absolute;
-    inset: -15%;
+    inset: -10%;  /* reduced from -15% for less repaint area */
     z-index: -1;
-    background: radial-gradient(circle, rgba(255, 255, 255, .12), rgba(255, 255, 255, .04) 55%, transparent 72%);
+    background: radial-gradient(circle, rgba(255, 255, 255, .08), rgba(255, 255, 255, .02) 50%, transparent 65%);
     pointer-events: none;
+    will-change: transform;
 }
 
 /* ===========================
