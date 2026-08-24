@@ -1,0 +1,537 @@
+﻿/* ===========================
+   RESET & DESIGN TOKENS
+=========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Work Sans', Arial, Helvetica, sans-serif;
+}
+
+:root {
+    --bg: #0F0F23;
+    --fg: #E2E8F0;
+}
+
+html {
+    background: #0F0F23;
+}
+
+body {
+    background: transparent;
+    height: 100%;
+    color: var(--fg);
+}
+
+/* ===========================
+   BACKGROUND VIDEO (FULL SCREEN)
+=========================== */
+
+#bgVideo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* Subtle overlay so text stays readable — video remains fully visible */
+.video-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(120% 90% at 50% 42%, rgba(255, 255, 255, .05), transparent 60%),
+        linear-gradient(180deg, rgba(15, 15, 35, .55), rgba(15, 15, 35, 0) 24%, rgba(15, 15, 35, 0) 70%, rgba(15, 15, 35, .65));
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Enable smooth touch controls across interactive elements */
+.scene,
+#cubeWrap,
+#cube {
+    touch-action: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* ===========================
+   NAVBAR (GLASS)
+=========================== */
+
+nav {
+    width: 100%;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0));
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.buttons {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ===========================
+   BUTTONS (NEON GLASS + GLOW)
+=========================== */
+
+button {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .28);
+    padding: 11px 24px;
+    border-radius: 12px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, .1);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .6px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .15);
+    transition: transform .18s ease, box-shadow .28s ease, border-color .28s ease, background .28s ease;
+}
+
+/* Shiny glare sweep on hover */
+button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35), transparent);
+    transform: skewX(-20deg);
+    transition: left .55s ease;
+    pointer-events: none;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, .18);
+    border-color: rgba(255, 255, 255, .5);
+    box-shadow: 0 10px 34px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .25);
+}
+
+button:hover::before {
+    left: 120%;
+}
+
+button:active {
+    transform: translateY(0) scale(.95);
+    background: rgba(255, 255, 255, .24);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .3);
+    transition-duration: .05s;
+}
+
+button:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, .8);
+    outline-offset: 3px;
+}
+
+/* ===========================
+   MAIN / SCENE
+=========================== */
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.scene {
+    position: relative;
+    width: min(88vw, 340px);
+    height: min(88vw, 340px);
+    perspective: 1000px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Neon aura behind the cube */
+.scene::before {
+    content: "";
+    position: absolute;
+    inset: -15%;
+    z-index: -1;
+    background: radial-gradient(circle, rgba(255, 255, 255, .12), rgba(255, 255, 255, .04) 55%, transparent 72%);
+    pointer-events: none;
+}
+
+/* ===========================
+   CUBE
+=========================== */
+
+#cubeWrap {
+    width: 0;
+    height: 0;
+    position: relative;
+    transform-style: preserve-3d;
+    cursor: grab;
+}
+
+#cubeWrap:active {
+    cursor: grabbing;
+}
+
+#cube {
+    width: 0;
+    height: 0;
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+/* ---- Hint Arrow ---- */
+#arrow {
+    position: absolute;
+    left: -20px;
+    top: -20px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0;
+    transition: opacity .3s, transform .3s;
+    transform-origin: center;
+}
+
+#arrow span {
+    font-size: 44px;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 0 12px rgba(255, 255, 255, .9);
+    font-weight: 900;
+}
+
+#cubeWrap.showArrow #arrow {
+    opacity: 1;
+}
+
+/* ===========================
+   CUBIE + STICKERS
+=========================== */
+
+.cubie {
+    position: absolute;
+    width: 66px;
+    height: 66px;
+    transform-style: preserve-3d;
+    left: -33px;
+    top: -33px;
+    border-radius: 12px;
+}
+
+.cubie.animating {
+    will-change: transform;
+}
+
+.sticker {
+    position: absolute;
+    width: 66px;
+    height: 66px;
+    border: 1px solid #d8dde3;
+    background: #fff;
+    background-size: cover;
+    background-position: center;
+    backface-visibility: hidden;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06);
+    background-image: url("assets/sticker.png");
+    border-radius: 12px;
+}
+
+.sticker.front {
+    transform: translateZ(33px);
+}
+
+.sticker.back {
+    transform: rotateY(180deg) translateZ(33px);
+}
+
+.sticker.right {
+    transform: rotateY(90deg) translateZ(33px);
+}
+
+.sticker.left {
+    transform: rotateY(-90deg) translateZ(33px);
+}
+
+.sticker.top {
+    transform: rotateX(90deg) translateZ(33px);
+}
+
+.sticker.bottom {
+    transform: rotateX(-90deg) translateZ(33px);
+}
+
+/* ===========================
+   MOVE CONTROLS (GLASS)
+=========================== */
+
+.controls {
+    display: flex;
+    justify-content: center;
+    padding: 10px 0 20px;
+}
+
+.move-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 14px 20px;
+    border-radius: 18px;
+    background: rgba(15, 15, 35, .55);
+    border: 1px solid rgba(255, 255, 255, .18);
+    box-shadow: 0 14px 44px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+    .move-row {
+        background: rgba(255, 255, 255, .08);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+    }
+}
+
+.move {
+    min-width: 0;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .3px;
+    background: rgba(255, 255, 255, .14);
+    border-color: rgba(255, 255, 255, .35);
+    box-shadow: 0 5px 22px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .2);
+}
+
+.move:hover {
+    background: rgba(255, 255, 255, .22);
+    border-color: rgba(255, 255, 255, .6);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .4), 0 0 24px rgba(255, 255, 255, .15), inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+
+/* ===========================
+   HINT BAR / STATUS (GLASS)
+=========================== */
+
+.hint-bar {
+    padding: 18px 8%;
+    text-align: center;
+    min-height: 88px;
+    background: linear-gradient(180deg, rgba(15, 15, 35, .4), rgba(15, 15, 35, .75));
+    border-top: 1px solid rgba(255, 255, 255, .1);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+    .hint-bar {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .08));
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+    }
+}
+
+.badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #10B981, #059669);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    padding: 6px 18px;
+    border-radius: 24px;
+    margin-bottom: 8px;
+    box-shadow: 0 0 20px rgba(16, 185, 129, .6);
+}
+
+#hintText {
+    font-size: 16px;
+    color: #E2E8F0;
+    font-weight: 500;
+    letter-spacing: .3px;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, .7);
+}
+
+/* Wrong move feedback */
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-6px);
+    }
+
+    50% {
+        transform: translateX(6px);
+    }
+
+    75% {
+        transform: translateX(-4px);
+    }
+}
+
+#hintText.wrong {
+    color: #F43F5E;
+    font-weight: 700;
+    text-shadow: 0 0 16px rgba(244, 63, 94, .7);
+    animation: shake .4s ease;
+}
+
+.tip {
+    margin-top: 6px;
+    font-size: 13px;
+    color: rgba(226, 232, 240, .6);
+}
+
+/* ===========================
+   RESPONSIVE (TABLET & MOBILE)
+=========================== */
+
+@media (max-width: 900px) {
+    nav {
+        padding: 16px 24px;
+    }
+
+    button {
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    nav {
+        padding: 12px 16px;
+        justify-content: center;
+        order: 0;
+    }
+
+    .buttons {
+        gap: 8px;
+    }
+
+    button {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+
+    .hint-bar {
+        order: 1;
+        padding: 10px 12px;
+        min-height: 56px;
+    }
+
+    main {
+        flex: 1;
+        min-height: 0;
+        padding: 6px;
+        order: 2;
+    }
+
+    .scene {
+        perspective: 800px;
+        width: min(52vh, 240px);
+        height: min(52vh, 240px);
+    }
+
+    .controls {
+        padding: 4px 8px 8px;
+        order: 3;
+    }
+
+    .move-row {
+        width: 100%;
+        max-width: 520px;
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .move {
+        padding: 11px 16px;
+        font-size: 13px;
+    }
+
+    #hintText {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    nav {
+        padding: 10px 12px;
+    }
+
+    button {
+        padding: 7px 14px;
+        font-size: 12px;
+    }
+
+    .scene {
+        perspective: 700px;
+        width: min(48vh, 210px);
+        height: min(48vh, 210px);
+    }
+
+    .move-row {
+        gap: 6px;
+        padding: 10px;
+    }
+
+    .move {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .hint-bar {
+        padding: 8px 10px;
+        min-height: 52px;
+    }
+
+    #hintText {
+        font-size: 12px;
+    }
+}
+
+/* ===========================
+   REDUCED MOTION
+=========================== */
+
+@media (prefers-reduced-motion: reduce) {
+    button,
+    .move {
+        transition: none;
+    }
+
+    button::before {
+        display: none;
+    }
+}

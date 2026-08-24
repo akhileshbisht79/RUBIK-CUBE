@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>3D Rubik's Cube</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Work+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background Video (full screen) -->
+    <video id="bgVideo" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback>
+        <source src="assets/background.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="buttons">
+            <button id="solveBtn">Solve</button>
+            <button id="resetBtn">Reset Position</button>
+            <button id="scrambleBtn">Scramble</button>
+        </div>
+    </nav>
+
+    <!-- Cube Area -->
+    <main>
+        <div class="scene">
+            <div id="cubeWrap">
+                <div id="cube"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Solve Moves -->
+    <section class="controls">
+        <div class="move-row" id="solveMoves"></div>
+    </section>
+
+    <!-- Hints / Status -->
+    <footer class="hint-bar">
+        <span id="solvedBadge" class="badge" style="display:none;">Solved</span>
+        <p id="hintText">Scrambling…</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
